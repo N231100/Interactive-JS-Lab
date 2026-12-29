@@ -10,21 +10,38 @@
 
     <title>SNACK SACK | Campus Canteen</title>
 
-    <!-- Google Fonts -->
+    <!-- ================= GOOGLE FONTS ================= -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <!-- External CSS -->
+    <!-- ================= EXTERNAL CSS ================= -->
+
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- External JavaScript -->
+    <!-- ================= VANILLA TILT LIBRARY ================= -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+    <!-- ================= PARTICLES.JS LIBRARY ================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <!-- ================= MAIN JAVASCRIPT ================= -->
+
     <script src="js/script.js" defer></script>
+
 </head>
 
 <body>
+
+    <!-- ================= PARTICLES BACKGROUND ================= -->
+
+    <div id="particles-js"></div>
+
 
     <!-- ================= NAVIGATION ================= -->
 
@@ -76,15 +93,18 @@
 
                 <p class="hero-label">WELCOME TO SNACK SACK</p>
 
+                <!-- TYPEWRITER EFFECT -->
+
                 <h1>
-                    Say Bye-Bye to Your
-                    <span>Cravings!</span>
+                    <span id="typewriterText"></span><span class="typing-cursor">|</span>
                 </h1>
 
                 <p class="hero-description">
+
                     Your favourite food, your favourite taste.
                     Explore delicious meals, grab exciting offers
                     and enjoy every bite without waiting in long queues.
+
                 </p>
 
                 <div class="hero-buttons">
@@ -232,7 +252,7 @@
             </div>
 
 
-            <!-- Search and Filter -->
+            <!-- SEARCH AND FILTER -->
 
             <div class="menu-controls">
 
@@ -262,7 +282,7 @@
             </div>
 
 
-            <!-- JavaScript displays food cards here -->
+            <!-- FOOD CARDS GENERATED USING JAVASCRIPT -->
 
             <div class="food-container" id="foodContainer"></div>
 
@@ -389,7 +409,6 @@
                         <span id="discountAmount">₹0.00</span>
                     </div>
 
-
                     <div class="coupon-box">
 
                         <input
@@ -405,7 +424,6 @@
 
                     <p id="couponMessage"></p>
 
-
                     <div class="bill-total">
 
                         <span>Total Amount</span>
@@ -413,7 +431,6 @@
                         <strong id="finalTotal">₹0.00</strong>
 
                     </div>
-
 
                     <button class="checkout-button" id="checkoutButton">
                         Proceed to Checkout
@@ -536,7 +553,7 @@
         </section>
 
 
-        <!-- ================= JAVASCRIPT LAB ================= -->
+        <!-- ================= JAVASCRIPT LABORATORY ================= -->
 
         <section class="lab-section section" id="javascriptLab">
 
@@ -778,4 +795,5 @@
     </button>
 
 </body>
+
 </html>

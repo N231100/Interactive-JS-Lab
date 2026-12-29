@@ -1,19 +1,22 @@
-/* =====================================================
-   SNACK SACK - COMPLETE JAVASCRIPT
+/* =========================================================
+   SNACK SACK
+   COMPLETE JAVASCRIPT
    College Canteen Ordering System
    Frontend Only
-   ===================================================== */
+========================================================= */
 
 "use strict";
 
-// =====================================================
+
+// =========================================================
 // 1. APPLICATION DATA
-// =====================================================
+// =========================================================
 
 const WEBSITE_NAME = "SNACK SACK";
 const GST_RATE = 0.05;
 
 const foodItems = [
+
     {
         id: 1,
         name: "Veg Fried Rice",
@@ -23,6 +26,7 @@ const foodItems = [
         description: "Delicious vegetable fried rice.",
         popular: true
     },
+
     {
         id: 2,
         name: "Chicken Biryani",
@@ -32,6 +36,7 @@ const foodItems = [
         description: "Aromatic chicken biryani.",
         popular: true
     },
+
     {
         id: 3,
         name: "Masala Dosa",
@@ -41,6 +46,7 @@ const foodItems = [
         description: "Crispy dosa with potato masala.",
         popular: true
     },
+
     {
         id: 4,
         name: "Vegetable Sandwich",
@@ -50,6 +56,7 @@ const foodItems = [
         description: "Fresh vegetable sandwich.",
         popular: false
     },
+
     {
         id: 5,
         name: "Fresh Juice",
@@ -59,6 +66,7 @@ const foodItems = [
         description: "Refreshing fruit juice.",
         popular: false
     },
+
     {
         id: 6,
         name: "Classic Burger",
@@ -68,6 +76,7 @@ const foodItems = [
         description: "Burger with fresh vegetables.",
         popular: true
     },
+
     {
         id: 7,
         name: "Cheese Pizza",
@@ -77,6 +86,7 @@ const foodItems = [
         description: "Cheesy pizza with tasty toppings.",
         popular: true
     },
+
     {
         id: 8,
         name: "Veg Noodles",
@@ -86,6 +96,7 @@ const foodItems = [
         description: "Hot and spicy vegetable noodles.",
         popular: false
     },
+
     {
         id: 9,
         name: "Chocolate Cake",
@@ -95,6 +106,7 @@ const foodItems = [
         description: "Rich chocolate cake.",
         popular: false
     },
+
     {
         id: 10,
         name: "Double Cheese Burger",
@@ -104,6 +116,7 @@ const foodItems = [
         description: "Burger with extra cheese.",
         popular: false
     },
+
     {
         id: 11,
         name: "Paneer Biryani",
@@ -113,6 +126,7 @@ const foodItems = [
         description: "Flavourful paneer biryani.",
         popular: false
     },
+
     {
         id: 12,
         name: "Cold Coffee",
@@ -122,24 +136,28 @@ const foodItems = [
         description: "Chilled and creamy cold coffee.",
         popular: false
     }
+
 ];
 
 
-// =====================================================
-// 2. VARIABLES
-// =====================================================
+// =========================================================
+// 2. GLOBAL VARIABLES
+// =========================================================
 
 let cart = [];
+
 let appliedCoupon = "";
+
 let discountAmount = 0;
 
 let eventBoxHandler = null;
+
 let mouseHandlersAdded = false;
 
 
-// =====================================================
+// =========================================================
 // 3. SELECT HTML ELEMENTS
-// =====================================================
+// =========================================================
 
 // Arrow functions
 
@@ -148,31 +166,59 @@ const $ = id => document.getElementById(id);
 const $$ = selector => document.querySelector(selector);
 
 
+// Food containers
+
 const foodContainer = $("foodContainer");
+
 const specialContainer = $("specialContainer");
 
+
+// Cart elements
+
 const cartItems = $("cartItems");
+
 const cartCount = $("cartCount");
+
 const cartItemCount = $("cartItemCount");
 
+
+// Bill elements
+
 const subtotalElement = $("subtotal");
+
 const gstElement = $("gstAmount");
+
 const discountElement = $("discountAmount");
+
 const totalElement = $("finalTotal");
 
+
+// Search elements
+
 const searchInput = $("searchInput");
+
 const categoryFilter = $("categoryFilter");
 
+
+// Coupon elements
+
 const couponInput = $("couponInput");
+
 const couponMessage = $("couponMessage");
 
+
+// Checkout elements
+
 const checkoutForm = $("checkoutForm");
+
 const checkoutButton = $("checkoutButton");
 
 
-// =====================================================
+// =========================================================
 // 4. LOCAL STORAGE
-// =====================================================
+// =========================================================
+
+// Save cart data
 
 const saveCart = () => {
 
@@ -192,6 +238,8 @@ const saveCart = () => {
 };
 
 
+// Load previously saved cart
+
 try {
 
     const savedCart = JSON.parse(
@@ -201,6 +249,7 @@ try {
     if (Array.isArray(savedCart)) {
 
         cart = savedCart
+
             .filter(item =>
                 item &&
                 Number.isFinite(Number(item.id)) &&
@@ -208,11 +257,17 @@ try {
                 Number.isFinite(Number(item.quantity)) &&
                 Number(item.quantity) > 0
             )
+
             .map(item => ({
+
                 ...item,
+
                 id: Number(item.id),
+
                 price: Number(item.price),
+
                 quantity: Math.floor(Number(item.quantity))
+
             }));
 
     }
@@ -226,9 +281,9 @@ try {
 }
 
 
-// =====================================================
-// 5. DISPLAY FOOD MENU
-// =====================================================
+// =========================================================
+// 5. CREATE FOOD CARDS
+// =========================================================
 
 const createFoodCard = (food, special = false) => {
 
@@ -274,6 +329,9 @@ const createFoodCard = (food, special = false) => {
 
     `;
 
+
+    // Image fallback
+
     const img = card.querySelector("img");
 
     img.addEventListener("error", () => {
@@ -282,12 +340,58 @@ const createFoodCard = (food, special = false) => {
 
     }, { once: true });
 
+
     return card;
 
 };
 
 
-// Display all food items
+// =========================================================
+// 6. VANILLA TILT - FOOD MENU ONLY
+// =========================================================
+
+const initializeMenuTilt = () => {
+
+    if (typeof VanillaTilt === "undefined") {
+
+        console.warn("Vanilla Tilt library not loaded.");
+
+        return;
+
+    }
+
+    // Select only normal food menu cards
+
+    const menuCards = document.querySelectorAll(
+        "#foodContainer .food-card"
+    );
+
+    menuCards.forEach(card => {
+
+        // Apply 3D effect
+
+        VanillaTilt.init(card, {
+
+            max: 12,
+
+            speed: 400,
+
+            glare: true,
+
+            "max-glare": 0.25,
+
+            scale: 1.03
+
+        });
+
+    });
+
+};
+
+
+// =========================================================
+// 7. DISPLAY FOOD ITEMS
+// =========================================================
 
 const displayFoodItems = (items = foodItems) => {
 
@@ -303,6 +407,9 @@ const displayFoodItems = (items = foodItems) => {
 
     });
 
+
+    // No food message
+
     const noFoodMessage = $("noFoodMessage");
 
     if (noFoodMessage) {
@@ -311,10 +418,17 @@ const displayFoodItems = (items = foodItems) => {
 
     }
 
+
+    // Initialize tilt after creating cards
+
+    initializeMenuTilt();
+
 };
 
 
-// Display popular food items
+// =========================================================
+// 8. DISPLAY SPECIAL FOOD ITEMS
+// =========================================================
 
 const displaySpecials = () => {
 
@@ -323,7 +437,9 @@ const displaySpecials = () => {
     specialContainer.replaceChildren();
 
     foodItems
+
         .filter(food => food.popular)
+
         .forEach(food => {
 
             specialContainer.appendChild(
@@ -335,35 +451,46 @@ const displaySpecials = () => {
 };
 
 
-// =====================================================
-// 6. CART OPERATIONS
-// =====================================================
+// =========================================================
+// 9. CART CALCULATIONS
+// =========================================================
 
 // Calculate subtotal
 
-const calculateSubtotal = () =>
+const calculateSubtotal = () => {
 
-    cart.reduce(
+    return cart.reduce(
+
         (sum, item) => sum + item.price * item.quantity,
+
         0
+
     );
+
+};
 
 
 // Calculate GST
 
-const calculateGST = amount =>
+const calculateGST = amount => {
 
-    amount * GST_RATE;
+    return amount * GST_RATE;
+
+};
 
 
 // Calculate discount
 
-const calculateDiscount = (amount, percentage) =>
+const calculateDiscount = (amount, percentage) => {
 
-    amount * percentage / 100;
+    return amount * percentage / 100;
+
+};
 
 
-// Notification
+// =========================================================
+// 10. NOTIFICATION
+// =========================================================
 
 const showNotification = message => {
 
@@ -396,7 +523,9 @@ const showNotification = message => {
 };
 
 
-// Reset coupon
+// =========================================================
+// 11. RESET COUPON
+// =========================================================
 
 const resetCoupon = () => {
 
@@ -413,19 +542,27 @@ const resetCoupon = () => {
 };
 
 
-// Add food to cart
+// =========================================================
+// 12. ADD TO CART
+// =========================================================
 
 const addToCart = foodId => {
 
     const food = foodItems.find(
+
         item => item.id === Number(foodId)
+
     );
 
     if (!food) return;
 
+
     const existing = cart.find(
+
         item => item.id === food.id
+
     );
+
 
     if (existing) {
 
@@ -436,14 +573,19 @@ const addToCart = foodId => {
         cart.push({
 
             id: food.id,
+
             name: food.name,
+
             price: food.price,
+
             image: food.image,
+
             quantity: 1
 
         });
 
     }
+
 
     resetCoupon();
 
@@ -456,12 +598,16 @@ const addToCart = foodId => {
 };
 
 
-// Increase quantity
+// =========================================================
+// 13. INCREASE QUANTITY
+// =========================================================
 
 const increaseQuantity = id => {
 
     const item = cart.find(
+
         row => row.id === Number(id)
+
     );
 
     if (!item) return;
@@ -477,25 +623,33 @@ const increaseQuantity = id => {
 };
 
 
-// Decrease quantity
+// =========================================================
+// 14. DECREASE QUANTITY
+// =========================================================
 
 const decreaseQuantity = id => {
 
     const item = cart.find(
+
         row => row.id === Number(id)
+
     );
 
     if (!item) return;
 
     item.quantity -= 1;
 
+
     if (item.quantity <= 0) {
 
         cart = cart.filter(
+
             row => row.id !== Number(id)
+
         );
 
     }
+
 
     resetCoupon();
 
@@ -506,12 +660,16 @@ const decreaseQuantity = id => {
 };
 
 
-// Remove item
+// =========================================================
+// 15. REMOVE ITEM
+// =========================================================
 
 const removeFromCart = id => {
 
     cart = cart.filter(
+
         item => item.id !== Number(id)
+
     );
 
     resetCoupon();
@@ -525,7 +683,9 @@ const removeFromCart = id => {
 };
 
 
-// Clear cart
+// =========================================================
+// 16. CLEAR CART
+// =========================================================
 
 const clearCart = () => {
 
@@ -537,11 +697,13 @@ const clearCart = () => {
 
     }
 
+
     if (!confirm("Are you sure you want to clear your cart?")) {
 
         return;
 
     }
+
 
     cart = [];
 
@@ -556,15 +718,18 @@ const clearCart = () => {
 };
 
 
-// =====================================================
-// 7. UPDATE CART DISPLAY
-// =====================================================
+// =========================================================
+// 17. UPDATE CART DISPLAY
+// =========================================================
 
 const updateCart = () => {
 
     if (!cartItems) return;
 
     cartItems.replaceChildren();
+
+
+    // Empty cart message
 
     if (!cart.length) {
 
@@ -579,6 +744,8 @@ const updateCart = () => {
 
     }
 
+
+    // Display cart items
 
     cart.forEach(item => {
 
@@ -630,6 +797,7 @@ const updateCart = () => {
 
         `;
 
+
         row.querySelector("h4").textContent = item.name;
 
         row.querySelector("p").textContent =
@@ -637,6 +805,7 @@ const updateCart = () => {
 
         row.querySelector("strong").textContent =
             `₹${(item.price * item.quantity).toFixed(2)}`;
+
 
         cartItems.appendChild(row);
 
@@ -660,8 +829,11 @@ const updateCart = () => {
     // Calculate total quantity
 
     const quantity = cart.reduce(
+
         (sum, item) => sum + item.quantity,
+
         0
+
     );
 
 
@@ -681,7 +853,7 @@ const updateCart = () => {
     }
 
 
-    // Update bill
+    // Update bill values
 
     if (subtotalElement) {
 
@@ -712,16 +884,20 @@ const updateCart = () => {
     }
 
 
-    // Custom event
+    // Dispatch custom event
 
     document.dispatchEvent(
 
         new CustomEvent("cartUpdated", {
 
             detail: {
+
                 itemCount: quantity,
+
                 subtotal: subtotal,
+
                 total: total
+
             }
 
         })
@@ -731,9 +907,9 @@ const updateCart = () => {
 };
 
 
-// =====================================================
-// 8. COUPON SYSTEM
-// =====================================================
+// =========================================================
+// 18. COUPON SYSTEM
+// =========================================================
 
 const applyCoupon = () => {
 
@@ -742,6 +918,7 @@ const applyCoupon = () => {
     const code = couponInput.value.trim().toUpperCase();
 
     const subtotal = calculateSubtotal();
+
 
     if (subtotal === 0) {
 
@@ -752,6 +929,8 @@ const applyCoupon = () => {
     }
 
 
+    // 10% discount
+
     if (code === "SNACK10") {
 
         appliedCoupon = "SNACK10";
@@ -759,6 +938,9 @@ const applyCoupon = () => {
         discountAmount = calculateDiscount(subtotal, 10);
 
     }
+
+
+    // 20% discount
 
     else if (code === "CAMPUS20") {
 
@@ -781,11 +963,15 @@ const applyCoupon = () => {
 
     }
 
+
+    // Invalid coupon
+
     else {
 
         if (couponMessage) {
 
-            couponMessage.textContent = "Invalid coupon code.";
+            couponMessage.textContent =
+                "Invalid coupon code.";
 
         }
 
@@ -801,6 +987,7 @@ const applyCoupon = () => {
 
     }
 
+
     updateCart();
 
     showNotification(`${appliedCoupon} discount applied.`);
@@ -808,35 +995,49 @@ const applyCoupon = () => {
 };
 
 
-// =====================================================
-// 9. SEARCH AND CATEGORY FILTER
-// =====================================================
+// =========================================================
+// 19. SEARCH FOOD
+// =========================================================
 
 const searchFood = () => {
 
     const query = searchInput
+
         ? searchInput.value.trim().toLowerCase()
+
         : "";
 
+
     const category = categoryFilter
+
         ? categoryFilter.value
+
         : "all";
+
 
     const filtered = foodItems.filter(food =>
 
         food.name.toLowerCase().includes(query) &&
 
         (
+
             category === "all" ||
+
             food.category === category
+
         )
 
     );
+
 
     displayFoodItems(filtered);
 
 };
 
+
+// =========================================================
+// 20. FILTER BY CATEGORY
+// =========================================================
 
 const filterByCategory = category => {
 
@@ -849,15 +1050,17 @@ const filterByCategory = category => {
     searchFood();
 
     $("menu")?.scrollIntoView({
+
         behavior: "smooth"
+
     });
 
 };
 
 
-// =====================================================
-// 10. CHECKOUT
-// =====================================================
+// =========================================================
+// 21. CHECKOUT
+// =========================================================
 
 const openCheckout = () => {
 
@@ -870,21 +1073,28 @@ const openCheckout = () => {
     }
 
     $("checkout")?.scrollIntoView({
+
         behavior: "smooth"
+
     });
 
     $("customerName")?.focus({
+
         preventScroll: true
+
     });
 
 };
 
 
-// Place order
+// =========================================================
+// 22. PLACE ORDER
+// =========================================================
 
 const placeOrder = event => {
 
     event.preventDefault();
+
 
     if (!cart.length) {
 
@@ -894,52 +1104,81 @@ const placeOrder = event => {
 
     }
 
+
     if (!checkoutForm || !checkoutForm.reportValidity()) {
 
         return;
 
     }
 
+
     const name = $("customerName")?.value.trim() || "Student";
 
     const pickup = $("pickupTime")?.value || "Not selected";
 
+
     const subtotal = calculateSubtotal();
 
     const gst = calculateGST(
+
         Math.max(0, subtotal - discountAmount)
+
     );
 
+
     const total =
+
         Math.max(0, subtotal - discountAmount) + gst;
 
 
-    const accepted = confirm(
+    const accepted = confirm(`
 
-        `Order Summary
+Order Summary
 
 Customer: ${name}
 
 Total: ₹${total.toFixed(2)}
 
-Place this order?`
+Place this order?
 
-    );
+    `);
+
 
     if (!accepted) return;
 
 
     // Generate order ID
 
-    $("orderId").textContent =
-        `SS${Date.now().toString().slice(-8)}`;
+    const orderId = $("orderId");
 
-    $("confirmedCustomer").textContent = name;
+    if (orderId) {
 
-    $("confirmedAmount").textContent =
-        `₹${total.toFixed(2)}`;
+        orderId.textContent =
+            `SS${Date.now().toString().slice(-8)}`;
 
-    $("confirmedPickup").textContent = pickup;
+    }
+
+
+    // Display customer information
+
+    if ($("confirmedCustomer")) {
+
+        $("confirmedCustomer").textContent = name;
+
+    }
+
+    if ($("confirmedAmount")) {
+
+        $("confirmedAmount").textContent =
+            `₹${total.toFixed(2)}`;
+
+    }
+
+    if ($("confirmedPickup")) {
+
+        $("confirmedPickup").textContent = pickup;
+
+    }
 
 
     // Display confirmation
@@ -961,8 +1200,11 @@ Place this order?`
 
 
     $("orderConfirmation")?.scrollIntoView({
+
         behavior: "smooth"
+
     });
+
 
     showNotification(
         "Your demo order has been placed successfully!"
@@ -971,22 +1213,26 @@ Place this order?`
 };
 
 
-// Order again
+// =========================================================
+// 23. ORDER AGAIN
+// =========================================================
 
 const orderAgain = () => {
 
     $("orderConfirmation")?.classList.remove("show");
 
     $("menu")?.scrollIntoView({
+
         behavior: "smooth"
+
     });
 
 };
 
 
-// =====================================================
-// 11. MOBILE NAVIGATION
-// =====================================================
+// =========================================================
+// 24. MOBILE NAVIGATION
+// =========================================================
 
 const toggleMobileMenu = () => {
 
@@ -995,9 +1241,9 @@ const toggleMobileMenu = () => {
 };
 
 
-// =====================================================
-// 12. BACK TO TOP
-// =====================================================
+// =========================================================
+// 25. BACK TO TOP
+// =========================================================
 
 const backToTop = () => {
 
@@ -1012,9 +1258,57 @@ const backToTop = () => {
 };
 
 
-// =====================================================
-// 13. JAVASCRIPT LAB - VARIABLES AND SCOPE
-// =====================================================
+// =========================================================
+// 26. TYPEWRITER EFFECT
+// =========================================================
+
+function startTypewriter() {
+
+    const textElement = document.getElementById("typewriterText");
+
+    if (!textElement) return;
+
+    const text = "Say Bye-Bye to Your Cravings!";
+
+    let index = 0;
+    let deleting = false;
+
+    function type() {
+
+        if (!deleting) {
+            // Type the text slowly
+            textElement.textContent = text.substring(0, index + 1);
+            index++;
+
+            if (index === text.length) {
+                deleting = true;
+
+                // Wait before deleting
+                setTimeout(type, 2000);
+                return;
+            }
+
+        } else {
+            // Delete the text slowly
+            textElement.textContent = text.substring(0, index - 1);
+            index--;
+
+            if (index === 0) {
+                deleting = false;
+            }
+        }
+
+        // Typing and deleting speed
+        setTimeout(type, deleting ? 150 : 200);
+    }
+
+    type();
+}
+
+
+// =========================================================
+// 27. JAVASCRIPT LAB - VARIABLES AND SCOPE
+// =========================================================
 
 const variableScopeDemo = () => {
 
@@ -1023,6 +1317,7 @@ const variableScopeDemo = () => {
     let studentName = "Student";
 
     const tax = "5%";
+
 
     let output = `
 
@@ -1037,7 +1332,8 @@ const variableScopeDemo = () => {
 
     if (true) {
 
-        let blockMessage = "Accessible inside this block";
+        let blockMessage =
+            "Accessible inside this block";
 
         output += `<br>${blockMessage}`;
 
@@ -1053,14 +1349,22 @@ const variableScopeDemo = () => {
 
     output += `<br>${localDemo()}`;
 
-    $("variableOutput").innerHTML = output;
+
+    const result = $("variableOutput");
+
+    if (result) {
+
+        result.innerHTML = output;
+
+    }
 
 };
 
 
-// =====================================================
-// 14. JAVASCRIPT LAB - FUNCTION TYPES
-// =====================================================
+// =========================================================
+// 28. JAVASCRIPT LAB - FUNCTION TYPES
+// =========================================================
+
 
 // Function declaration
 
@@ -1122,9 +1426,12 @@ const showFunctionResult = message => {
 };
 
 
-// =====================================================
-// 15. JAVASCRIPT LAB - EVENTS
-// =====================================================
+// =========================================================
+// 29. JAVASCRIPT LAB - EVENTS
+// =========================================================
+
+
+// Inline event
 
 const inlineEventDemo = () => {
 
@@ -1138,6 +1445,8 @@ const inlineEventDemo = () => {
 };
 
 
+// DOM event
+
 const domEventDemo = () => {
 
     if ($("triggerOutput")) {
@@ -1149,6 +1458,8 @@ const domEventDemo = () => {
 
 };
 
+
+// Event box click
 
 const eventBoxClickHandler = () => {
 
@@ -1170,22 +1481,32 @@ const mouseEventDemo = () => {
 
     if (!box || mouseHandlersAdded) return;
 
+
     box.addEventListener("mouseenter", () => {
 
-        box.textContent = "Mouse entered the event box!";
+        box.textContent =
+            "Mouse entered the event box!";
 
     });
+
 
     box.addEventListener("mouseleave", () => {
 
-        box.textContent = "Move your mouse here!";
+        box.textContent =
+            "Move your mouse here!";
 
     });
 
+
     mouseHandlersAdded = true;
 
-    $("eventOutput").textContent =
-        "Move your mouse over and out of the event box.";
+
+    if ($("eventOutput")) {
+
+        $("eventOutput").textContent =
+            "Move your mouse over and out of the event box.";
+
+    }
 
 };
 
@@ -1200,8 +1521,12 @@ const keyboardEventDemo = () => {
 
     input.focus();
 
-    $("eventOutput").textContent =
-        "Type in the input box to see keyboard events.";
+    if ($("eventOutput")) {
+
+        $("eventOutput").textContent =
+            "Type in the input box to see keyboard events.";
+
+    }
 
 };
 
@@ -1214,6 +1539,7 @@ const addEventBoxListener = () => {
 
     if (!box) return;
 
+
     if (eventBoxHandler) {
 
         box.removeEventListener(
@@ -1223,6 +1549,7 @@ const addEventBoxListener = () => {
 
     }
 
+
     eventBoxHandler = eventBoxClickHandler;
 
     box.addEventListener(
@@ -1230,8 +1557,13 @@ const addEventBoxListener = () => {
         eventBoxHandler
     );
 
-    $("triggerOutput").textContent =
-        "Listener added. Click the event box.";
+
+    if ($("triggerOutput")) {
+
+        $("triggerOutput").textContent =
+            "Listener added. Click the event box.";
+
+    }
 
 };
 
@@ -1242,6 +1574,7 @@ const removeEventBoxListener = () => {
 
     const box = $("eventBox");
 
+
     if (box && eventBoxHandler) {
 
         box.removeEventListener(
@@ -1251,10 +1584,16 @@ const removeEventBoxListener = () => {
 
     }
 
+
     eventBoxHandler = null;
 
-    $("triggerOutput").textContent =
-        "Click listener removed.";
+
+    if ($("triggerOutput")) {
+
+        $("triggerOutput").textContent =
+            "Click listener removed.";
+
+    }
 
 };
 
@@ -1267,8 +1606,13 @@ const autoAddToCart = () => {
 
     addToCart(firstFood.id);
 
-    $("triggerOutput").textContent =
-        `${firstFood.name} was automatically added to cart.`;
+
+    if ($("triggerOutput")) {
+
+        $("triggerOutput").textContent =
+            `${firstFood.name} was automatically added to cart.`;
+
+    }
 
 };
 
@@ -1295,16 +1639,20 @@ const customEventDemo = () => {
 };
 
 
-// =====================================================
-// 16. POPUP BOXES
-// =====================================================
+// =========================================================
+// 30. POPUP BOXES
+// =========================================================
 
 const alertDemo = () => {
 
     alert("Welcome to SNACK SACK!");
 
-    $("popupOutput").textContent =
-        "Alert popup displayed.";
+    if ($("popupOutput")) {
+
+        $("popupOutput").textContent =
+            "Alert popup displayed.";
+
+    }
 
 };
 
@@ -1315,9 +1663,16 @@ const confirmDemo = () => {
         "Do you want to continue?"
     );
 
-    $("popupOutput").textContent = answer
-        ? "You selected OK."
-        : "You selected Cancel.";
+
+    if ($("popupOutput")) {
+
+        $("popupOutput").textContent = answer
+
+            ? "You selected OK."
+
+            : "You selected Cancel.";
+
+    }
 
 };
 
@@ -1326,18 +1681,26 @@ const promptDemo = () => {
 
     const name = prompt("Enter your name:");
 
-    $("popupOutput").textContent =
 
-        name && name.trim()
-            ? `Welcome, ${name.trim()}!`
-            : "No name entered.";
+    if ($("popupOutput")) {
+
+        $("popupOutput").textContent =
+
+            name && name.trim()
+
+                ? `Welcome, ${name.trim()}!`
+
+                : "No name entered.";
+
+    }
 
 };
 
 
-// =====================================================
-// 17. EVENT LISTENERS
-// =====================================================
+// =========================================================
+// 31. EVENT LISTENERS
+// =========================================================
+
 
 // Category buttons
 
@@ -1381,7 +1744,9 @@ cartItems?.addEventListener("click", event => {
 
     if (!button) return;
 
+
     const id = button.dataset.foodId;
+
 
     if (button.classList.contains("increase-quantity")) {
 
@@ -1436,7 +1801,9 @@ document.querySelectorAll("[data-coupon]")
                 applyCoupon();
 
                 $("cart")?.scrollIntoView({
+
                     behavior: "smooth"
+
                 });
 
             }
@@ -1453,10 +1820,12 @@ checkoutButton?.addEventListener(
     openCheckout
 );
 
+
 $("clearCartButton")?.addEventListener(
     "click",
     clearCart
 );
+
 
 checkoutForm?.addEventListener(
     "submit",
@@ -1485,14 +1854,20 @@ document.querySelectorAll(".nav-links a")
     });
 
 
+// Cart navigation
+
 $("cartButton")?.addEventListener("click", () => {
 
     $("cart")?.scrollIntoView({
+
         behavior: "smooth"
+
     });
 
 });
 
+
+// New order
 
 $("newOrderButton")?.addEventListener(
     "click",
@@ -1500,15 +1875,20 @@ $("newOrderButton")?.addEventListener(
 );
 
 
+// Back to top
+
 $("backToTop")?.addEventListener(
     "click",
     backToTop
 );
 
 
-// =====================================================
-// 18. LAB BUTTON EVENTS
-// =====================================================
+// =========================================================
+// 32. LAB BUTTON EVENTS
+// =========================================================
+
+
+// Variable scope
 
 $("variableButton")?.addEventListener(
     "click",
@@ -1516,11 +1896,15 @@ $("variableButton")?.addEventListener(
 );
 
 
+// Function declaration
+
 $("functionDeclarationButton")?.addEventListener(
     "click",
     () => showFunctionResult(declarationDemo())
 );
 
+
+// Function expression
 
 $("functionExpressionButton")?.addEventListener(
     "click",
@@ -1528,11 +1912,15 @@ $("functionExpressionButton")?.addEventListener(
 );
 
 
+// Arrow function
+
 $("arrowFunctionButton")?.addEventListener(
     "click",
     () => showFunctionResult(arrowDemo())
 );
 
+
+// Anonymous function
 
 $("anonymousFunctionButton")?.addEventListener(
     "click",
@@ -1540,11 +1928,15 @@ $("anonymousFunctionButton")?.addEventListener(
 );
 
 
+// IIFE
+
 $("iifeButton")?.addEventListener(
     "click",
     () => showFunctionResult(iifeResult)
 );
 
+
+// Mouse event
 
 $("mouseEventButton")?.addEventListener(
     "click",
@@ -1552,27 +1944,43 @@ $("mouseEventButton")?.addEventListener(
 );
 
 
+// Keyboard event
+
 $("keyboardEventButton")?.addEventListener(
     "click",
     keyboardEventDemo
 );
 
 
+// Input event
+
 $("eventInput")?.addEventListener("input", event => {
 
-    $("eventOutput").textContent =
-        `Input event: ${event.target.value}`;
+    if ($("eventOutput")) {
+
+        $("eventOutput").textContent =
+            `Input event: ${event.target.value}`;
+
+    }
 
 });
 
+
+// Keydown event
 
 $("eventInput")?.addEventListener("keydown", event => {
 
-    $("eventOutput").textContent =
-        `Key pressed: ${event.key}`;
+    if ($("eventOutput")) {
+
+        $("eventOutput").textContent =
+            `Key pressed: ${event.key}`;
+
+    }
 
 });
 
+
+// Trigger button
 
 $("triggerButton")?.addEventListener(
     "click",
@@ -1580,12 +1988,16 @@ $("triggerButton")?.addEventListener(
 );
 
 
-$("domEventButton") && (
+// DOM event
 
-    $("domEventButton").onclick = domEventDemo
+if ($("domEventButton")) {
 
-);
+    $("domEventButton").onclick = domEventDemo;
 
+}
+
+
+// Add listener
 
 $("listenerButton")?.addEventListener(
     "click",
@@ -1593,11 +2005,15 @@ $("listenerButton")?.addEventListener(
 );
 
 
+// Remove listener
+
 $("removeListenerButton")?.addEventListener(
     "click",
     removeEventBoxListener
 );
 
+
+// Automatic cart
 
 $("autoCartButton")?.addEventListener(
     "click",
@@ -1605,11 +2021,15 @@ $("autoCartButton")?.addEventListener(
 );
 
 
+// Custom event
+
 $("customEventButton")?.addEventListener(
     "click",
     customEventDemo
 );
 
+
+// Alert
 
 $("alertButton")?.addEventListener(
     "click",
@@ -1617,11 +2037,15 @@ $("alertButton")?.addEventListener(
 );
 
 
+// Confirm
+
 $("confirmButton")?.addEventListener(
     "click",
     confirmDemo
 );
 
+
+// Prompt
 
 $("promptButton")?.addEventListener(
     "click",
@@ -1629,34 +2053,49 @@ $("promptButton")?.addEventListener(
 );
 
 
-// =====================================================
-// 19. CUSTOM EVENTS
-// =====================================================
+// =========================================================
+// 33. CUSTOM EVENTS
+// =========================================================
+
+
+// Custom message event
 
 document.addEventListener(
     "snackCustomMessage",
     event => {
 
-        $("triggerOutput").textContent =
-            event.detail.message;
+        if ($("triggerOutput")) {
+
+            $("triggerOutput").textContent =
+                event.detail.message;
+
+        }
 
     }
 );
 
+
+// Cart updated event
 
 document.addEventListener(
     "cartUpdated",
     event => {
 
-        console.log("Cart updated:", event.detail);
+        console.log(
+            "Cart updated:",
+            event.detail
+        );
 
     }
 );
 
 
-// =====================================================
-// 20. WINDOW EVENTS
-// =====================================================
+// =========================================================
+// 34. WINDOW EVENTS
+// =========================================================
+
+
+// Scroll event
 
 window.addEventListener("scroll", () => {
 
@@ -1674,6 +2113,8 @@ window.addEventListener("scroll", () => {
 });
 
 
+// Resize event
+
 window.addEventListener("resize", () => {
 
     if (window.innerWidth > 760) {
@@ -1685,9 +2126,101 @@ window.addEventListener("resize", () => {
 });
 
 
-// =====================================================
-// 21. INITIALIZE WEBSITE
-// =====================================================
+// =========================================================
+// 35. PARTICLES.JS BACKGROUND
+// =========================================================
+function initializeParticles() {
+
+    if (typeof particlesJS === "undefined") {
+        console.error("Particles.js not loaded!");
+        return;
+    }
+
+    particlesJS("particles-js", {
+
+        particles: {
+            number: {
+                value: 100,
+                density: {
+                    enable: true,
+                    value_area: 800
+                }
+            },
+
+            color: {
+                value: "#ffffff"
+            },
+
+            shape: {
+                type: "circle"
+            },
+
+            opacity: {
+                value: 0.6,
+                random: true
+            },
+
+            size: {
+                value: 3,
+                random: true
+            },
+
+            // CONNECTING LINES
+            line_linked: {
+                enable: true,
+                distance: 150,
+                color: "#ffffff",
+                opacity: 0.25,
+                width: 1
+            },
+
+            // FLOATING MOVEMENT
+            move: {
+                enable: true,
+                speed: 2,
+                direction: "none",
+                random: true,
+                straight: false,
+                out_mode: "out",
+                bounce: false
+            }
+        },
+
+        interactivity: {
+            detect_on: "window",
+
+            events: {
+                onhover: {
+                    enable: true,
+                    mode: "grab"
+                },
+
+                onclick: {
+                    enable: true,
+                    mode: "push"
+                }
+            },
+
+            modes: {
+                grab: {
+                    distance: 180,
+                    line_linked: {
+                        opacity: 0.7
+                    }
+                },
+
+                push: {
+                    particles_nb: 5
+                }
+            }
+        },
+
+        retina_detect: true
+    });
+}
+// =========================================================
+// 36. INITIALIZE WEBSITE
+// =========================================================
 
 const initializeWebsite = () => {
 
@@ -1695,15 +2228,42 @@ const initializeWebsite = () => {
         `${WEBSITE_NAME} loaded successfully.`
     );
 
+
+    // Display food menu
+
     displayFoodItems();
+
+
+    // Display special food items
 
     displaySpecials();
 
+
+    // Update shopping cart
+
     updateCart();
+
+
+    // Start typewriter effect
+
+    startTypewriter();
+
+
+    // Start particle background
+
+    initializeParticles();
+
 
 };
 
 
-// Start website
+// =========================================================
+// 37. START WEBSITE
+// =========================================================
 
 initializeWebsite();
+
+
+// =========================================================
+// END OF SNACK SACK JAVASCRIPT
+// =========================================================
