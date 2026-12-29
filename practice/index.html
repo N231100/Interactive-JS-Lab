@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="SNACK SACK - Your favourite campus food ordering destination.">
+
+    <title>SNACK SACK | Campus Canteen</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- External JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="#home" class="logo">
+                <span class="logo-main">SNACK</span>
+                <span class="logo-highlight">SACK</span>
+            </a>
+
+            <ul class="nav-links">
+
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#about">About</a></li>
+
+            </ul>
+
+            <div class="nav-actions">
+
+                <button class="cart-button" id="cartButton">
+                    🛒 Cart
+                    <span id="cartCount">0</span>
+                </button>
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- ================= HERO SECTION ================= -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="hero-label">WELCOME TO SNACK SACK</p>
+
+                <h1>
+                    Say Bye-Bye to Your
+                    <span>Cravings!</span>
+                </h1>
+
+                <p class="hero-description">
+                    Your favourite food, your favourite taste.
+                    Explore delicious meals, grab exciting offers
+                    and enjoy every bite without waiting in long queues.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#menu" class="primary-button">
+                        Explore Menu
+                    </a>
+
+                    <a href="#offers" class="secondary-button">
+                        View Offers
+                    </a>
+
+                </div>
+
+                <div class="hero-features">
+
+                    <div>
+                        <h3>Fresh</h3>
+                        <p>Every Day</p>
+                    </div>
+
+                    <div>
+                        <h3>Quick</h3>
+                        <p>Ordering</p>
+                    </div>
+
+                    <div>
+                        <h3>Tasty</h3>
+                        <p>Every Bite</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=85"
+                    alt="Delicious food collection">
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CATEGORIES ================= -->
+
+        <section class="categories section" id="categories">
+
+            <div class="section-heading">
+
+                <p class="section-label">EXPLORE OUR FOOD</p>
+
+                <h2>
+                    What Are You <span>Craving?</span>
+                </h2>
+
+                <p>Discover your favourite food categories.</p>
+
+            </div>
+
+            <div class="category-container">
+
+                <button class="category-card" data-category="Biryani">
+                    <span>🍛</span>
+                    <h3>Biryani</h3>
+                </button>
+
+                <button class="category-card" data-category="Burgers">
+                    <span>🍔</span>
+                    <h3>Burgers</h3>
+                </button>
+
+                <button class="category-card" data-category="Pizza">
+                    <span>🍕</span>
+                    <h3>Pizza</h3>
+                </button>
+
+                <button class="category-card" data-category="Chinese">
+                    <span>🍜</span>
+                    <h3>Chinese</h3>
+                </button>
+
+                <button class="category-card" data-category="South Indian">
+                    <span>🥞</span>
+                    <h3>South Indian</h3>
+                </button>
+
+                <button class="category-card" data-category="Beverages">
+                    <span>🥤</span>
+                    <h3>Beverages</h3>
+                </button>
+
+                <button class="category-card" data-category="Sandwiches">
+                    <span>🥪</span>
+                    <h3>Sandwiches</h3>
+                </button>
+
+                <button class="category-card" data-category="Desserts">
+                    <span>🍰</span>
+                    <h3>Desserts</h3>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SPECIAL ITEMS ================= -->
+
+        <section class="specials section">
+
+            <div class="section-heading">
+
+                <p class="section-label">STUDENT FAVOURITES</p>
+
+                <h2>
+                    Today's <span>Specials</span>
+                </h2>
+
+                <p>Enjoy our most popular food items.</p>
+
+            </div>
+
+            <div class="food-container" id="specialContainer"></div>
+
+        </section>
+
+
+        <!-- ================= MENU SECTION ================= -->
+
+        <section class="menu-section section" id="menu">
+
+            <div class="section-heading">
+
+                <p class="section-label">OUR FOOD COLLECTION</p>
+
+                <h2>
+                    Explore Our <span>Menu</span>
+                </h2>
+
+                <p>Find your favourite food and order instantly.</p>
+
+            </div>
+
+
+            <!-- Search and Filter -->
+
+            <div class="menu-controls">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search your favourite food...">
+
+                <select id="categoryFilter">
+
+                    <option value="all">All Categories</option>
+                    <option value="Biryani">Biryani</option>
+                    <option value="Burgers">Burgers</option>
+                    <option value="Pizza">Pizza</option>
+                    <option value="Chinese">Chinese</option>
+                    <option value="South Indian">South Indian</option>
+                    <option value="Beverages">Beverages</option>
+                    <option value="Sandwiches">Sandwiches</option>
+                    <option value="Desserts">Desserts</option>
+
+                </select>
+
+                <button class="primary-button" id="searchButton">
+                    Search
+                </button>
+
+            </div>
+
+
+            <!-- JavaScript displays food cards here -->
+
+            <div class="food-container" id="foodContainer"></div>
+
+            <p id="noFoodMessage" hidden>
+                No food items found. Try another search.
+            </p>
+
+        </section>
+
+
+        <!-- ================= OFFERS SECTION ================= -->
+
+        <section class="offers section" id="offers">
+
+            <div class="section-heading">
+
+                <p class="section-label">SPECIAL DISCOUNTS</p>
+
+                <h2>
+                    Exclusive <span>Offers</span>
+                </h2>
+
+                <p>Save more while enjoying your favourite food.</p>
+
+            </div>
+
+            <div class="offer-container">
+
+                <div class="offer-card">
+
+                    <span class="offer-icon">🎉</span>
+
+                    <h3>10% OFF</h3>
+
+                    <p>Get 10% discount on your order.</p>
+
+                    <button class="offer-button" data-coupon="SNACK10">
+                        Use SNACK10
+                    </button>
+
+                </div>
+
+                <div class="offer-card">
+
+                    <span class="offer-icon">🔥</span>
+
+                    <h3>20% OFF</h3>
+
+                    <p>Get 20% discount on orders above ₹500.</p>
+
+                    <button class="offer-button" data-coupon="CAMPUS20">
+                        Use CAMPUS20
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CART SECTION ================= -->
+
+        <section class="cart-section section" id="cart">
+
+            <div class="section-heading">
+
+                <p class="section-label">YOUR SELECTIONS</p>
+
+                <h2>
+                    Shopping <span>Cart</span>
+                </h2>
+
+                <p>Review your selected food items.</p>
+
+            </div>
+
+
+            <div class="cart-layout">
+
+                <div class="cart-list">
+
+                    <div class="cart-heading">
+
+                        <h3>Your Items</h3>
+
+                        <span id="cartItemCount">0 Items</span>
+
+                    </div>
+
+                    <div id="cartItems">
+
+                        <p class="empty-cart">
+                            Your cart is empty. Start ordering!
+                        </p>
+
+                    </div>
+
+                    <button class="clear-cart-button" id="clearCartButton">
+                        Clear Cart
+                    </button>
+
+                </div>
+
+
+                <!-- BILL SUMMARY -->
+
+                <div class="bill-card">
+
+                    <h3>Bill Summary</h3>
+
+                    <div class="bill-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">₹0.00</span>
+                    </div>
+
+                    <div class="bill-row">
+                        <span>GST (5%)</span>
+                        <span id="gstAmount">₹0.00</span>
+                    </div>
+
+                    <div class="bill-row discount-row">
+                        <span>Discount</span>
+                        <span id="discountAmount">₹0.00</span>
+                    </div>
+
+
+                    <div class="coupon-box">
+
+                        <input
+                            type="text"
+                            id="couponInput"
+                            placeholder="Enter coupon code">
+
+                        <button id="applyCoupon">
+                            Apply
+                        </button>
+
+                    </div>
+
+                    <p id="couponMessage"></p>
+
+
+                    <div class="bill-total">
+
+                        <span>Total Amount</span>
+
+                        <strong id="finalTotal">₹0.00</strong>
+
+                    </div>
+
+
+                    <button class="checkout-button" id="checkoutButton">
+                        Proceed to Checkout
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CHECKOUT SECTION ================= -->
+
+        <section class="checkout-section section" id="checkout">
+
+            <div class="section-heading">
+
+                <p class="section-label">ALMOST THERE</p>
+
+                <h2>
+                    Complete Your <span>Order</span>
+                </h2>
+
+                <p>Enter your details to place your order.</p>
+
+            </div>
+
+
+            <form id="checkoutForm" class="checkout-form">
+
+                <div class="form-group">
+
+                    <label for="customerName">
+                        Student Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Enter your name"
+                        required
+                        minlength="2">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="pickupTime">
+                        Pickup Time
+                    </label>
+
+                    <select id="pickupTime" required>
+
+                        <option value="">Select pickup time</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="01:00 PM">01:00 PM</option>
+                        <option value="02:00 PM">02:00 PM</option>
+                        <option value="03:00 PM">03:00 PM</option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit" class="checkout-button">
+                    Place My Order
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= ORDER CONFIRMATION ================= -->
+
+        <section class="order-confirmation" id="orderConfirmation">
+
+            <div class="confirmation-card">
+
+                <div class="success-icon">✓</div>
+
+                <h2>Order Placed Successfully!</h2>
+
+                <p>Your delicious food is being prepared.</p>
+
+                <div class="order-details">
+
+                    <p>
+                        Order ID:
+                        <strong id="orderId"></strong>
+                    </p>
+
+                    <p>
+                        Customer:
+                        <strong id="confirmedCustomer"></strong>
+                    </p>
+
+                    <p>
+                        Total Amount:
+                        <strong id="confirmedAmount"></strong>
+                    </p>
+
+                    <p>
+                        Pickup Time:
+                        <strong id="confirmedPickup"></strong>
+                    </p>
+
+                </div>
+
+                <button class="primary-button" id="newOrderButton">
+                    Order Again
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= JAVASCRIPT LAB ================= -->
+
+        <section class="lab-section section" id="javascriptLab">
+
+            <div class="section-heading">
+
+                <p class="section-label">LEARN BY PRACTISING</p>
+
+                <h2>
+                    JavaScript <span>Laboratory</span>
+                </h2>
+
+                <p>
+                    Explore JavaScript variables, functions, events and popup boxes.
+                </p>
+
+            </div>
+
+
+            <!-- VARIABLES -->
+
+            <div class="lab-card">
+
+                <h3>1. Variables and Scope</h3>
+
+                <p>
+                    Understand var, let and const.
+                </p>
+
+                <button id="variableButton" class="lab-button">
+                    Execute Variable Demo
+                </button>
+
+                <div class="lab-output" id="variableOutput">
+                    Output will appear here.
+                </div>
+
+            </div>
+
+
+            <!-- FUNCTIONS -->
+
+            <div class="lab-card">
+
+                <h3>2. JavaScript Functions</h3>
+
+                <p>Explore different types of functions.</p>
+
+                <div class="lab-buttons">
+
+                    <button id="functionDeclarationButton" class="lab-button">
+                        Function Declaration
+                    </button>
+
+                    <button id="functionExpressionButton" class="lab-button">
+                        Function Expression
+                    </button>
+
+                    <button id="arrowFunctionButton" class="lab-button">
+                        Arrow Function
+                    </button>
+
+                    <button id="anonymousFunctionButton" class="lab-button">
+                        Anonymous Function
+                    </button>
+
+                    <button id="iifeButton" class="lab-button">
+                        IIFE Function
+                    </button>
+
+                </div>
+
+                <div class="lab-output" id="functionOutput">
+                    Function output will appear here.
+                </div>
+
+            </div>
+
+
+            <!-- EVENTS -->
+
+            <div class="lab-card">
+
+                <h3>3. JavaScript Events</h3>
+
+                <p>Experiment with different event types.</p>
+
+                <div class="lab-buttons">
+
+                    <button id="triggerButton" class="lab-button">
+                        Inline Event
+                    </button>
+
+                    <button id="domEventButton" class="lab-button">
+                        DOM Event
+                    </button>
+
+                    <button id="listenerButton" class="lab-button">
+                        Add Event Listener
+                    </button>
+
+                    <button id="removeListenerButton" class="lab-button">
+                        Remove Event Listener
+                    </button>
+
+                    <button id="mouseEventButton" class="lab-button">
+                        Mouse Event
+                    </button>
+
+                    <button id="keyboardEventButton" class="lab-button">
+                        Keyboard Event
+                    </button>
+
+                    <button id="autoCartButton" class="lab-button">
+                        Auto Add to Cart
+                    </button>
+
+                    <button id="customEventButton" class="lab-button">
+                        Custom Event
+                    </button>
+
+                </div>
+
+                <div class="event-box" id="eventBox">
+                    Move your mouse here!
+                </div>
+
+                <input
+                    type="text"
+                    id="eventInput"
+                    placeholder="Type something to test keyboard events">
+
+                <div class="lab-output" id="eventOutput">
+                    Event output will appear here.
+                </div>
+
+                <div class="lab-output" id="triggerOutput">
+                    Trigger output will appear here.
+                </div>
+
+            </div>
+
+
+            <!-- POPUP BOXES -->
+
+            <div class="lab-card">
+
+                <h3>4. JavaScript Popup Boxes</h3>
+
+                <p>Test alert, confirm and prompt.</p>
+
+                <div class="lab-buttons">
+
+                    <button id="alertButton" class="lab-button">
+                        Alert Box
+                    </button>
+
+                    <button id="confirmButton" class="lab-button">
+                        Confirm Box
+                    </button>
+
+                    <button id="promptButton" class="lab-button">
+                        Prompt Box
+                    </button>
+
+                </div>
+
+                <div class="lab-output" id="popupOutput">
+                    Popup output will appear here.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT SECTION ================= -->
+
+        <section class="about-section section" id="about">
+
+            <div class="about-content">
+
+                <p class="section-label">ABOUT OUR WEBSITE</p>
+
+                <h2>
+                    Welcome to <span>SNACK SACK</span>
+                </h2>
+
+                <p>
+                    SNACK SACK is a campus canteen food ordering
+                    website designed to make food ordering simple,
+                    convenient and enjoyable for students.
+                </p>
+
+                <p>
+                    Browse the menu, add your favourite food to
+                    the cart, apply discounts and place your demo order.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <a href="#home" class="logo">
+                <span class="logo-main">SNACK</span>
+                <span class="logo-highlight">SACK</span>
+            </a>
+
+            <p>
+                Your favourite food, just a click away.
+            </p>
+
+            <p class="copyright">
+                © 2026 SNACK SACK. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= NOTIFICATION ================= -->
+
+    <div id="notification" role="status"></div>
+
+
+    <!-- ================= BACK TO TOP ================= -->
+
+    <button id="backToTop" aria-label="Back to top">
+        ↑
+    </button>
+
+</body>
+</html>
