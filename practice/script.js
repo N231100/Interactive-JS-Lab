@@ -1707,3 +1707,92 @@ const initializeWebsite = () => {
 // Start website
 
 initializeWebsite();
+
+// =====================================
+// PARTICLES.JS - ENTIRE WEBSITE
+// =====================================
+
+if (typeof particlesJS !== "undefined") {
+
+    particlesJS("particles-js", {
+
+        particles: {
+            number: {
+                value: 55,
+                density: {
+                    enable: true,
+                    value_area: 900
+                }
+            },
+
+            color: {
+                value: "#ff6b35"
+            },
+
+            shape: {
+                type: "circle"
+            },
+
+            opacity: {
+                value: 0.4,
+                random: true
+            },
+
+            size: {
+                value: 3,
+                random: true
+            },
+
+            line_linked: {
+                enable: true,
+                distance: 150,
+                color: "#ff6b35",
+                opacity: 0.25,
+                width: 1
+            },
+
+            move: {
+                enable: true,
+                speed: 1.5,
+                direction: "none",
+                random: false,
+                straight: false,
+                out_mode: "out"
+            }
+        },
+
+        interactivity: {
+            detect_on: "window",
+
+            events: {
+                onhover: {
+                    enable: true,
+                    mode: "grab"
+                },
+
+                onclick: {
+                    enable: true,
+                    mode: "push"
+                },
+
+                resize: true
+            },
+
+            modes: {
+                grab: {
+                    distance: 140,
+                    line_linked: {
+                        opacity: 0.6
+                    }
+                },
+
+                push: {
+                    particles_nb: 4
+                }
+            }
+        },
+
+        retina_detect: true
+    });
+
+}
